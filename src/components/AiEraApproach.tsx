@@ -26,9 +26,9 @@ export function AiEraApproach() {
   return (
     <Section
       id="ai-approach"
-      eyebrow="Engineering for the AI era"
+      eyebrow="AI engineering principles"
       title={<>Useful AI starts with <span className="text-aurora">sound systems.</span></>}
-      lead="The model is one component. The experience depends on the data, interfaces, safeguards, and engineering decisions around it."
+      lead="I build around retrieval quality, grounded answers, clear boundaries, and observable behavior—not model calls in isolation."
     >
       <div className="grid gap-4 md:grid-cols-3">
         {principles.map(({ icon: Icon, number, title, body }) => (
