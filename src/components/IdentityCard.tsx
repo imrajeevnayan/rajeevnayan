@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { Github, Linkedin, MapPin, Mail, FileText } from "lucide-react";
 import { trackEvent } from "@/hooks/use-posthog";
 import { profile } from "@/data/portfolio";
-import resumeAsset from "@/assets/rajeev-nayan-resume.pdf.asset.json";
 
 export function IdentityCard() {
   const prefersReducedMotion = useReducedMotion();
@@ -71,7 +70,7 @@ export function IdentityCard() {
           <Mail className="size-4" />
         </a>
         <a
-          href={resumeAsset.url}
+          href="/resume.pdf"
           target="_blank"
           rel="noreferrer noopener"
           aria-label="Download Resume"

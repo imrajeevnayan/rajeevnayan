@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowDownRight, ArrowUpRight, Database, FileSearch, Layers3, Mail, ShieldCheck } from "lucide-react";
 import { trackEvent } from "@/hooks/use-posthog";
 import { profile } from "@/data/portfolio";
-import resumeAsset from "@/assets/rajeev-nayan-resume.pdf.asset.json";
 
 const pipeline = [
   { icon: FileSearch, label: "Document", detail: "PDF ingestion" },
@@ -23,7 +22,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden pb-20 pt-32 sm:pb-24 sm:pt-40 lg:pb-28 lg:pt-36">
       <div aria-hidden="true" className="pointer-events-none absolute right-[-15rem] top-12 size-[34rem] rounded-full bg-aurora-1/10 blur-[100px]" />
-      <div className="section-shell relative z-10">
+      <div id="hero" className="section-shell relative z-10">
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
           <div className="max-w-3xl">
             <motion.div
@@ -32,6 +31,15 @@ export function Hero() {
               transition={{ duration: 0.45 }}
               className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground"
             >
+              <img
+                src={profile.avatar}
+                width={36}
+                height={36}
+                fetchPriority="high"
+                alt=""
+                className="size-9 rounded-full border border-border object-cover"
+              />
+              <span className="sr-only">Rajeev Nayan, located in India</span>
               <span className="size-2 rounded-full bg-chart-5" />
               Backend engineering <span className="text-border">/</span> AI systems
             </motion.div>
@@ -40,9 +48,9 @@ export function Hero() {
               initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.04 }}
-              className="max-w-4xl text-[clamp(3.2rem,6.4vw,5.8rem)] font-semibold leading-[0.94] tracking-[-0.065em] text-balance"
+              className="max-w-4xl text-[clamp(3rem,5.6vw,5.35rem)] font-semibold leading-[0.96] tracking-[-0.06em] text-balance"
             >
-              I build the systems behind <span className="text-aurora">useful AI.</span>
+              Engineering scalable systems. <span className="text-aurora">Building intelligent solutions.</span>
             </motion.h1>
 
             <motion.p
@@ -61,7 +69,7 @@ export function Hero() {
               <a href="#ai-demo" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border px-5 text-sm font-medium transition-colors hover:bg-secondary">
                 See the RAG walkthrough <ArrowUpRight className="size-4 text-aurora-2" />
               </a>
-              <a href={resumeAsset.url} target="_blank" rel="noreferrer noopener" className="min-h-12 px-3 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+              <a href="/resume.pdf" target="_blank" rel="noreferrer noopener" className="min-h-12 px-3 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
                 Resume
               </a>
             </div>

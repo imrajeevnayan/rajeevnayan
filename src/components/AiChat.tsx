@@ -5,8 +5,13 @@ import { useServerFn } from "@tanstack/react-start";
 import { ragChat, type RagCitation } from "../lib/rag.functions";
 import { simulateStreaming } from "../lib/streaming";
 
-export function AiChat() {
-  const [isOpen, setIsOpen] = useState(false);
+export function AiChat({ open, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void } = {}) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isOpen = open ?? internalOpen;
+  const setIsOpen = (next: boolean) => {
+    setInternalOpen(next);
+    onOpenChange?.(next);
+  };
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<{ 
     role: "user" | "bot"; 
@@ -173,8 +178,8 @@ export function AiChat() {
                   <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-mono">Knowledge Base v2.1</p>
                 </div>
               </div>
-              <button onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-foreground">
-                <X className="size-5" />
+              <button onClick={() => setIsOpen(false)} aria-label="Close AI chat" className="flex size-10 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground">
+                <X aria-hidden="true" className="size-5" />
               </button>
             </div>
 

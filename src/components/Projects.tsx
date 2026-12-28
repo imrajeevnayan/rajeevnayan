@@ -88,7 +88,7 @@ export function Projects() {
       id="projects"
       eyebrow="Featured Work"
       title="Architectural Deep Dives"
-      lead="Live metrics pulled from GitHub on every render — stars, forks, languages and last activity are real."
+      lead="GitHub stars, forks, languages, and repository activity are loaded from GitHub and cached when available."
     >
       <div>
         <div className="mb-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
@@ -190,11 +190,11 @@ export function Projects() {
                 <div className="flex shrink-0 items-center gap-2 xs:gap-4 font-mono text-[11px] text-muted-foreground">
                   <div className="flex items-center gap-1.5 rounded-full border border-border bg-surface-2/50 px-2.5 py-1">
                     <Star className="size-3.5 text-aurora-1" />
-                    <span className="font-medium text-foreground">{repo?.stargazers_count ?? 0}</span>
+                    <span className="font-medium text-foreground">{repo ? repo.stargazers_count : "—"}</span>
                   </div>
                   <div className="flex items-center gap-1.5 rounded-full border border-border bg-surface-2/50 px-2.5 py-1">
                     <GitFork className="size-3.5 text-aurora-2" />
-                    <span className="font-medium text-foreground">{repo?.forks_count ?? 0}</span>
+                    <span className="font-medium text-foreground">{repo ? repo.forks_count : "—"}</span>
                   </div>
                 </div>
               </div>

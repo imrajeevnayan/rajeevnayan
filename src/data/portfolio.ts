@@ -61,6 +61,21 @@ export const pillars = [
 
 export const experience = [
   {
+    role: "Java Developer",
+    company: "PureEco Tech Solution",
+    location: "India",
+    period: "October 2024 — Present",
+    desc: "Building Spring Boot microservices, secure APIs, and AI-powered document search for production workloads.",
+    points: [
+      "Migrated the application to Spring Boot 3 microservices, reducing service dependencies by 30%; automated releases across 6+ AWS services, cutting deployment time by 50%.",
+      "Introduced shared Keycloak authentication with OAuth2/OIDC, JWT, and RBAC for 4 services, resolving 90% of login failures for 5,000+ users.",
+      "Optimized 20+ APIs with Redis caching: 40% lower response time, 2,000+ requests per second, and 99% of responses under 200 ms; added Resilience4j circuit breakers for 99.9% uptime.",
+      "Applied JWT/RBAC and OWASP input validation; maintained zero critical vulnerabilities and blocked 100+ SQL injection attempts monthly.",
+      "Added Prometheus and Grafana monitoring, reducing production issue resolution time by 25%; built React/TypeScript dashboards with 25% faster page loads.",
+      "Maintained automated JUnit 5, Mockito, and Testcontainers checks with SonarQube in CI; built document search with Spring AI and RAG.",
+    ],
+  },
+  {
     role: "Java Developer Intern",
     company: "Jspider Private Limited",
     location: "Bengaluru, India",
@@ -109,10 +124,12 @@ export const techStack = [
   },
   {
     group: "Architecture",
-    items: ["Microservices", "MVC", "Clean Architecture", "Layered Architecture", "Repository Pattern", "SOLID Principles"],
+    items: ["Microservices", "Distributed Systems", "MVC", "Clean Architecture", "Layered Architecture", "Repository Pattern", "CQRS", "Circuit Breakers", "Idempotency", "SOLID Principles"],
   },
+  { group: "AI Engineering", items: ["Spring AI", "RAG", "LLM Integration", "Embeddings", "Qdrant", "pgvector", "Semantic Search", "Agentic Workflows", "Function Calling"] },
   { group: "Databases", items: ["MySQL", "PostgreSQL", "Oracle", "MongoDB", "Redis"] },
-  { group: "DevOps", items: ["Docker", "Git", "GitHub Actions", "Maven", "Gradle"] },
+  { group: "Frontend", items: ["React", "JavaScript", "TypeScript", "HTML", "CSS"] },
+  { group: "DevOps", items: ["Docker", "Kubernetes", "Git", "GitHub Actions", "Jenkins", "Maven", "Gradle"] },
   { group: "Cloud", items: ["AWS", "Render", "Railway", "Vercel"] },
   { group: "Tools", items: ["IntelliJ IDEA", "VS Code", "Postman", "Swagger/OpenAPI", "Bruno"] },
 ];

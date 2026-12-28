@@ -21,7 +21,7 @@ const examples = [
   }
 ];
 
-export function AiDemo() {
+export function AiDemo({ onOpenAiChat }: { onOpenAiChat: () => void }) {
   const [activeStep, setActiveStep] = useState<number | null>(null);
   const [query, setQuery] = useState(examples[0]?.query || "");
   const [isTyping, setIsTyping] = useState(false);
@@ -163,13 +163,14 @@ export function AiDemo() {
           </div>
           
           <div className="flex justify-center">
-            <a 
-              href="#contact" 
+            <button
+              type="button"
+              onClick={onOpenAiChat}
               className="glass px-6 py-3 rounded-full text-xs font-semibold flex items-center gap-2 hover:bg-secondary transition-all"
             >
               Ask Rajeev AI a custom question
               <MessageCircle className="size-4 text-aurora-1" />
-            </a>
+            </button>
           </div>
         </div>
       </div>

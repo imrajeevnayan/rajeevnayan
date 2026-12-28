@@ -6,7 +6,6 @@ import { trackEvent } from "@/hooks/use-posthog";
 import { ThemeToggle } from "./ThemeToggle";
 import { Magnetic } from "./Magnetic";
 import { profile } from "@/data/portfolio";
-import resumeAsset from "@/assets/rajeev-nayan-resume.pdf.asset.json";
 
 
 const sections = [
@@ -187,7 +186,7 @@ export function FloatingNav({
                         </a>
                       </Magnetic>
                       <Magnetic strength={0.3}>
-                        <a href={resumeAsset.url} target="_blank" className="flex size-10 items-center justify-center rounded-xl bg-secondary text-muted-foreground hover:text-foreground">
+                        <a href="/resume.pdf" target="_blank" className="flex size-10 items-center justify-center rounded-xl bg-secondary text-muted-foreground hover:text-foreground">
                           <FileText className="size-5" />
                         </a>
                       </Magnetic>

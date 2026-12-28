@@ -5,6 +5,8 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { FloatingNav } from "@/components/FloatingNav";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Hero } from "@/components/Hero";
+const AiChat = lazy(() => import("@/components/AiChat").then((m) => ({ default: m.AiChat })));
+const Terminal = lazy(() => import("@/components/Terminal").then((m) => ({ default: m.Terminal })));
 const About = lazy(() => import("@/components/About").then((m) => ({ default: m.About })));
 const TechStack = lazy(() => import("@/components/TechStack").then((m) => ({ default: m.TechStack })));
 const Projects = lazy(() => import("@/components/Projects").then((m) => ({ default: m.Projects })));
@@ -19,8 +21,6 @@ const AiEraApproach = lazy(() => import("@/components/AiEraApproach").then((m) =
 const InteractiveSystemVisualizer = lazy(() => import("@/components/InteractiveSystemVisualizer").then((m) => ({ default: m.InteractiveSystemVisualizer })));
 
 import { Footer } from "@/components/Footer";
-import { AiChat } from "@/components/AiChat";
-import { Terminal } from "@/components/Terminal";
 
 import { profile, featuredProjects } from "@/data/portfolio";
 import { trackEvent } from "@/hooks/use-posthog";
@@ -39,12 +39,11 @@ export const Route = createFileRoute("/")({
     meta: [
       { title },
       { name: "description", content: description },
-      { name: "google-site-verification", content: "VITE_GOOGLE_VERIFICATION_TOKEN" },
       { name: "author", content: profile.name },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "profile" },
-      { property: "og:url", content: "https://rajeevnayan.in" },
+      { property: "og:url", content: "https://www.rajeevnayan.in/" },
       { property: "og:image", content: profile.avatar },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
@@ -53,11 +52,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:site", content: "@imrajeevnayan" },
     ],
     links: [
-      { rel: "canonical", href: "https://rajeevnayan.in" },
-      { rel: "alternate", href: "https://rajeevnayan.in", hreflang: "en" },
-      { rel: "alternate", href: "https://rajeevnayan.in/hi", hreflang: "hi" },
-      { rel: "alternate", href: "https://rajeevnayan.in/de", hreflang: "de" },
-      { rel: "alternate", href: "https://rajeevnayan.in", hreflang: "x-default" },
+      { rel: "canonical", href: "https://www.rajeevnayan.in/" },
     ],
     scripts: [
       {
@@ -68,7 +63,7 @@ export const Route = createFileRoute("/")({
             "@type": "Person",
             "name": profile.name,
             "jobTitle": profile.role,
-            "url": "https://rajeevnayan.in",
+            "url": "https://www.rajeevnayan.in",
             "image": "https://avatars.githubusercontent.com/u/95278277?v=4",
             "description": profile.summary,
             "address": {
@@ -87,16 +82,10 @@ export const Route = createFileRoute("/")({
           },
           {
             "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "name": `${profile.name} - Software Engineering`,
-            "image": "https://avatars.githubusercontent.com/u/95278277?v=4",
-            "url": "https://rajeevnayan.in",
-            "telephone": profile.phone,
-            "priceRange": "$$$",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "India"
-            }
+            "@type": "ProfilePage",
+            "name": `${profile.name} | Java Backend Engineer & AI Application Developer`,
+            "url": "https://www.rajeevnayan.in/",
+            "mainEntity": { "@type": "Person", "name": profile.name, "url": "https://www.rajeevnayan.in/" }
           },
           {
             "@context": "https://schema.org",
@@ -134,6 +123,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [aiChatOpen, setAiChatOpen] = useState(false);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -160,28 +150,26 @@ function Index() {
 
       <FloatingNav onOpenPalette={() => setPaletteOpen(true)} onOpenTerminal={() => setTerminalOpen(true)} />
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} onOpenTerminal={() => setTerminalOpen(true)} />
-      <Terminal open={terminalOpen} onClose={() => setTerminalOpen(false)} />
+      {terminalOpen && <Suspense fallback={null}><Terminal open onClose={() => setTerminalOpen(false)} /></Suspense>}
 
       <main>
         <Hero />
-        <Suspense fallback={<div className="section-shell h-32" aria-hidden />}>
-          <About />
-          <TechStack />
-          <Experience />
-          <CodingProblemSolving />
-          <Projects />
-          <Expertise />
-          <AiEraApproach />
-          <InteractiveSystemVisualizer />
-          <AiDemo />
-          <GithubDashboard />
-          <Certifications />
-          <Contact />
-        </Suspense>
+          <Suspense key="0" fallback={<div className="section-shell h-32" aria-hidden />}><About /></Suspense>
+          <Suspense key="1" fallback={<div className="section-shell h-32" aria-hidden />}><TechStack /></Suspense>
+          <Suspense key="2" fallback={<div className="section-shell h-32" aria-hidden />}><Experience /></Suspense>
+          <Suspense key="3" fallback={<div className="section-shell h-32" aria-hidden />}><CodingProblemSolving /></Suspense>
+          <Suspense key="4" fallback={<div className="section-shell h-32" aria-hidden />}><Projects /></Suspense>
+          <Suspense key="5" fallback={<div className="section-shell h-32" aria-hidden />}><Expertise /></Suspense>
+          <Suspense key="6" fallback={<div className="section-shell h-32" aria-hidden />}><AiEraApproach /></Suspense>
+          <Suspense key="7" fallback={<div className="section-shell h-32" aria-hidden />}><InteractiveSystemVisualizer /></Suspense>
+          <Suspense key="8" fallback={<div className="section-shell h-32" aria-hidden />}><AiDemo onOpenAiChat={() => setAiChatOpen(true)} /></Suspense>
+          <Suspense key="9" fallback={<div className="section-shell h-32" aria-hidden />}><GithubDashboard /></Suspense>
+          <Suspense key="10" fallback={<div className="section-shell h-32" aria-hidden />}><Certifications /></Suspense>
+          <Suspense key="11" fallback={<div className="section-shell h-32" aria-hidden />}><Contact /></Suspense>
 
       </main>
 
-      <AiChat />
+      {aiChatOpen && <Suspense fallback={null}><AiChat open onOpenChange={setAiChatOpen} /></Suspense>}
 
       <Footer />
     </div>
