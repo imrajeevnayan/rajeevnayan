@@ -15,6 +15,7 @@ const sections = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "expertise", label: "Expertise" },
+  { id: "ai-approach", label: "AI approach" },
   { id: "github", label: "GitHub" },
   { id: "certifications", label: "Certifications" },
 ];

@@ -1,31 +1,29 @@
-import { useState, useEffect } from "react";
-import posthog from "posthog-js";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AuroraBackground } from "@/components/AuroraBackground";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { FloatingNav } from "@/components/FloatingNav";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
-import { TechStack } from "@/components/TechStack";
-import { Projects } from "@/components/Projects";
-import { Experience } from "@/components/Experience";
-import { GithubDashboard } from "@/components/GithubDashboard";
-import { Expertise } from "@/components/Expertise";
-import { Certifications } from "@/components/Certifications";
-import { Contact } from "@/components/Contact";
-import { CodingProblemSolving } from "@/components/CodingProblemSolving";
-import { AiDemo } from "@/components/AiDemo";
-import { InteractiveSystemVisualizer } from "@/components/InteractiveSystemVisualizer";
+const About = lazy(() => import("@/components/About").then((m) => ({ default: m.About })));
+const TechStack = lazy(() => import("@/components/TechStack").then((m) => ({ default: m.TechStack })));
+const Projects = lazy(() => import("@/components/Projects").then((m) => ({ default: m.Projects })));
+const Experience = lazy(() => import("@/components/Experience").then((m) => ({ default: m.Experience })));
+const GithubDashboard = lazy(() => import("@/components/GithubDashboard").then((m) => ({ default: m.GithubDashboard })));
+const Expertise = lazy(() => import("@/components/Expertise").then((m) => ({ default: m.Expertise })));
+const Certifications = lazy(() => import("@/components/Certifications").then((m) => ({ default: m.Certifications })));
+const Contact = lazy(() => import("@/components/Contact").then((m) => ({ default: m.Contact })));
+const CodingProblemSolving = lazy(() => import("@/components/CodingProblemSolving").then((m) => ({ default: m.CodingProblemSolving })));
+const AiDemo = lazy(() => import("@/components/AiDemo").then((m) => ({ default: m.AiDemo })));
+const AiEraApproach = lazy(() => import("@/components/AiEraApproach").then((m) => ({ default: m.AiEraApproach })));
+const InteractiveSystemVisualizer = lazy(() => import("@/components/InteractiveSystemVisualizer").then((m) => ({ default: m.InteractiveSystemVisualizer })));
 
 import { Footer } from "@/components/Footer";
-import { CustomCursor } from "@/components/CustomCursor";
 import { AiChat } from "@/components/AiChat";
 import { Terminal } from "@/components/Terminal";
 
-import { githubQueryOptions } from "@/lib/github-query";
-import { codingStatsQueryOptions } from "@/lib/coding-stats-query";
 import { profile, featuredProjects } from "@/data/portfolio";
+import { trackEvent } from "@/hooks/use-posthog";
 
 const title = "Rajeev Nayan | Java Backend Engineer & System Architect";
 const description =
@@ -36,12 +34,7 @@ const description =
 
 
 export const Route = createFileRoute("/")({
-  loader: async ({ context }) => {
-    await Promise.all([
-      context.queryClient.ensureQueryData(githubQueryOptions),
-      context.queryClient.ensureQueryData(codingStatsQueryOptions),
-    ]);
-  },
+  loader: () => undefined,
   head: () => ({
     meta: [
       { title },
@@ -153,7 +146,7 @@ function Index() {
     
     // Track page view
     if (typeof window !== "undefined") {
-      posthog.capture('$pageview');
+      void trackEvent("$pageview");
     }
 
     return () => window.removeEventListener("keydown", handleKey);
@@ -163,7 +156,6 @@ function Index() {
   return (
     <div className="relative min-h-screen">
       <AuroraBackground />
-      <CustomCursor />
       <ScrollProgress />
 
       <FloatingNav onOpenPalette={() => setPaletteOpen(true)} onOpenTerminal={() => setTerminalOpen(true)} />
@@ -172,18 +164,20 @@ function Index() {
 
       <main>
         <Hero onOpenTerminal={() => setTerminalOpen(true)} />
-        <About />
-        <TechStack />
-        <Experience />
-        <CodingProblemSolving />
-        <Projects />
-        <Expertise />
-        <InteractiveSystemVisualizer />
-        <AiDemo />
-        <GithubDashboard />
-        
-        <Certifications />
-        <Contact />
+        <Suspense fallback={<div className="section-shell h-32" aria-hidden />}>
+          <About />
+          <TechStack />
+          <Experience />
+          <CodingProblemSolving />
+          <Projects />
+          <Expertise />
+          <AiEraApproach />
+          <InteractiveSystemVisualizer />
+          <AiDemo />
+          <GithubDashboard />
+          <Certifications />
+          <Contact />
+        </Suspense>
 
       </main>
 

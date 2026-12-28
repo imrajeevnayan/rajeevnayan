@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ExternalLink, GitFork, Github, Star, ChevronRight } from "lucide-react";
+import { ExternalLink, GitFork, Github, Star, ChevronRight, Search } from "lucide-react";
 import { Magnetic } from "./Magnetic";
 import { Section } from "./Section";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
@@ -50,11 +50,17 @@ export function Projects() {
   const { data } = useSuspenseQuery(githubQueryOptions);
   const [filter, setFilter] = useState<string>("All");
   const [sortBy, setSortBy] = useState<SortKey>("stars");
+  const [search, setSearch] = useState("");
 
   const repoMap = useMemo(() => new Map(data.repos.map((r) => [r.name, r])), [data.repos]);
 
   const visible = useMemo(() => {
-    const filtered = featuredProjects.filter((p) => filterMatch[filter]?.(p.stack) ?? true);
+    const query = search.trim().toLowerCase();
+    const filtered = featuredProjects.filter((p) => {
+      const matchesFilter = filterMatch[filter]?.(p.stack) ?? true;
+      const searchable = [p.title, p.description, p.category, p.difficulty, ...p.stack].join(" ").toLowerCase();
+      return matchesFilter && (!query || searchable.includes(query));
+    });
 
     return [...filtered].sort((a, b) => {
       const repoA = repoMap.get(a.repo);
@@ -75,20 +81,7 @@ export function Projects() {
         }
       }
     });
-  }, [filter, sortBy, repoMap]);
-
-  // Mouse tracking for spotlight effect
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const cards = document.querySelectorAll(".group");
-    cards.forEach((card) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      (card as HTMLElement).style.setProperty("--mouse-x", `${x}px`);
-      (card as HTMLElement).style.setProperty("--mouse-y", `${y}px`);
-    });
-  };
-
+  }, [filter, search, sortBy, repoMap]);
 
   return (
     <Section
@@ -97,7 +90,7 @@ export function Projects() {
       title="Architectural Deep Dives"
       lead="Live metrics pulled from GitHub on every render — stars, forks, languages and last activity are real."
     >
-      <div onMouseMove={handleMouseMove}>
+      <div>
         <div className="mb-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
           <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
             {filters.map((f) => (
@@ -132,6 +125,23 @@ export function Projects() {
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <label className="relative block w-full sm:max-w-sm">
+            <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search projects, tools, or categories"
+              aria-label="Search projects"
+              className="min-h-11 w-full rounded-full border border-border bg-surface-1/50 pl-11 pr-4 text-sm outline-none transition focus:border-aurora-1/60 focus:ring-2 focus:ring-aurora-1/15 placeholder:text-muted-foreground/70"
+            />
+          </label>
+          <p className="text-center font-mono text-xs text-muted-foreground sm:text-right" aria-live="polite">
+            {visible.length} {visible.length === 1 ? "project" : "projects"}
+          </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:gap-8 max-w-5xl mx-auto lg:max-w-none">
@@ -322,6 +332,14 @@ export function Projects() {
             </motion.article>
           );
         })}
+        {visible.length === 0 && (
+          <div className="col-span-full rounded-2xl border border-dashed border-border px-6 py-12 text-center">
+            <p className="font-medium">No projects match that search.</p>
+            <button className="mt-3 text-sm text-aurora-2 underline-offset-4 hover:underline" onClick={() => { setFilter("All"); setSearch(""); }}>
+              Clear filters
+            </button>
+          </div>
+        )}
       </div>
       </div>
     </Section>

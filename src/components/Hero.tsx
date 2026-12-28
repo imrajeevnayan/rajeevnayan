@@ -110,32 +110,11 @@ const floatingTech = ["Java", "Spring Boot", "PostgreSQL", "Redis", "Docker", "J
 
 export function Hero({ onOpenTerminal }: { onOpenTerminal?: () => void }) {
   const prefersReducedMotion = useReducedMotion();
-  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    // Disable heavy calculations and mouse tracking for reduced motion
-    if (prefersReducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setMousePos({ x, y });
-  };
 
   return (
     <section 
       className="relative flex min-h-svh items-center overflow-hidden pt-32 pb-20 md:pt-44 lg:pt-36"
-      onMouseMove={handleMouseMove}
     >
-      {/* Spotlight effect - Disabled for reduced motion */}
-      {!prefersReducedMotion && (
-        <div 
-          className="pointer-events-none absolute inset-0 z-0 opacity-40 transition-opacity duration-500 will-change-[background] dark:opacity-40 opacity-30"
-          style={{
-            background: `radial-gradient(600px circle at ${mousePos.x}% ${mousePos.y}%, rgba(var(--aurora-1-rgb), 0.2), transparent 80%)`
-          }}
-        />
-      )}
-
       <div className="section-shell relative z-10 grid items-center gap-14 lg:grid-cols-12">
         <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
           <motion.div
@@ -165,13 +144,10 @@ export function Hero({ onOpenTerminal }: { onOpenTerminal?: () => void }) {
             transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             className="mt-4 text-2xl font-medium sm:text-3xl"
           >
-            {profile.role}
+            <span className="text-balance">{profile.role}</span>
           </motion.p>
 
           <div className="mt-3 text-sm text-muted-foreground sm:text-base min-h-[1.5em]">
-            {/* '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
-                                            
-                                            Improve the Projects sorting options by adding additional criteria like difficulty level, category, and most recently updated date. */}
             <Typewriter />
           </div>
 
@@ -182,7 +158,7 @@ export function Hero({ onOpenTerminal }: { onOpenTerminal?: () => void }) {
             transition={{ duration: 0.8, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 max-w-xl leading-relaxed text-muted-foreground"
           >
-            {profile.summary}
+            Building dependable backend systems and AI powered products, from clear API contracts to the data and infrastructure behind them.
           </motion.p>
 
           <motion.div
@@ -252,15 +228,7 @@ export function Hero({ onOpenTerminal }: { onOpenTerminal?: () => void }) {
 
         <div className="relative lg:col-span-5 flex flex-col items-center">
           {/* Glowing Orb - Animated for standard users, static for reduced motion */}
-          <motion.div 
-            animate={prefersReducedMotion ? { opacity: 0.3, scale: 1 } : { 
-              scale: [1, 1.1, 1],
-              opacity: [0.3, 0.5, 0.3],
-              filter: ["blur(40px)", "blur(60px)", "blur(40px)"]
-            }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute left-1/2 top-1/2 -z-10 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-aurora-1 will-change-[transform,opacity,filter]"
-          />
+          <div className="absolute left-1/2 top-1/2 -z-10 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-aurora-1/20 blur-3xl" />
           
           <div className="w-full max-w-[420px] space-y-4">
             <IdentityCard />
