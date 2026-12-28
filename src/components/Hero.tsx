@@ -22,6 +22,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden pb-20 pt-32 sm:pb-24 sm:pt-40 lg:pb-28 lg:pt-36">
       <div aria-hidden="true" className="pointer-events-none absolute right-[-15rem] top-12 size-[34rem] rounded-full bg-aurora-1/10 blur-[100px]" />
+      <div aria-hidden="true" className="hero-signal pointer-events-none absolute left-[8%] top-[28%] size-40 rounded-full bg-aurora-2/10 blur-[70px]" />
       <div id="hero" className="section-shell relative z-10">
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
           <div className="max-w-3xl">
@@ -112,12 +113,18 @@ export function Hero() {
 
               <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {pipeline.map(({ icon: Icon, label, detail }, index) => (
-                  <li key={label} className="relative min-h-[104px] rounded-xl border border-border/70 bg-background/65 p-3">
+                  <motion.li
+                    key={label}
+                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.25 + index * 0.08, duration: 0.35 }}
+                    className="relative min-h-[104px] rounded-xl border border-border/70 bg-background/65 p-3 transition-colors hover:border-aurora-1/35"
+                  >
                     <span className="font-mono text-[9px] text-muted-foreground/70">0{index + 1}</span>
                     <Icon aria-hidden="true" className="mt-2 size-4 text-aurora-2" strokeWidth={1.7} />
                     <p className="mt-2 text-[11px] font-semibold">{label}</p>
                     <p className="mt-0.5 font-mono text-[9px] text-muted-foreground">{detail}</p>
-                  </li>
+                  </motion.li>
                 ))}
               </ol>
 

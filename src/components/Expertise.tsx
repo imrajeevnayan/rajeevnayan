@@ -11,9 +11,9 @@ export function Expertise() {
   return (
     <Section
       id="expertise"
-      eyebrow="System Design & Expertise"
-      title="Where the hard problems live"
-      lead="Five areas that decide whether a backend holds up in production."
+      eyebrow="Designing for production"
+      title="Make the important trade-offs visible."
+      lead="Security, data, failure handling, and performance are part of the system design from the first endpoint."
     >
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide lg:pb-0 lg:col-span-4 lg:flex-col lg:overflow-visible">

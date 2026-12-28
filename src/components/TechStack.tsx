@@ -6,9 +6,9 @@ export function TechStack() {
   return (
     <Section
       id="stack"
-      eyebrow="Tech Stack"
-      title="The tools behind the services"
-      lead="A multi-layered ecosystem optimized for high throughput, maintainable microservices, and secure distributed data flows."
+      eyebrow="Tools I use in production"
+      title="A stack shaped by the work"
+      lead="Java and Spring for services, PostgreSQL and Redis for data, cloud delivery for operations, and React where the product needs a clear interface."
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {techStack.map((group, gi) => (

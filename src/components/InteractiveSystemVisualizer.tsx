@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { 
   Database, 
   Cpu, 
@@ -22,18 +22,19 @@ const COMPONENTS = [
 export function InteractiveSystemVisualizer() {
   const [activeComp, setActiveComp] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const reduceMotion = useReducedMotion();
   const triggerRequest = () => {
     if (isProcessing) return;
     setIsProcessing(true);
-    setTimeout(() => setIsProcessing(false), 2500);
+    window.setTimeout(() => setIsProcessing(false), reduceMotion ? 350 : 1800);
   };
 
   return (
     <Section 
       id="system-visualizer" 
-      eyebrow="Architecture walkthrough · simulation"
-      title="Follow a request through the stack."
-      lead="Explore an illustrative Java service architecture. Select a component for its role, then run a sample request through the flow."
+      eyebrow="Interactive architecture walkthrough"
+      title="See how a request moves through the system."
+      lead="Inspect the gateway, service, cache, and database roles, then watch an illustrative request flow. This is a design walkthrough, not production telemetry."
     >
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Interactive Architecture Map */}
@@ -62,7 +63,7 @@ export function InteractiveSystemVisualizer() {
                     fill="none"
                     initial={{ pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: [0, 1, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                    transition={{ duration: reduceMotion ? 0.01 : 1.6, ease: "linear" }}
                   />
                 )}
               </svg>
@@ -95,7 +96,7 @@ export function InteractiveSystemVisualizer() {
                           <motion.div 
                             className="absolute -inset-1 rounded-2xl border-2 border-aurora-1/30"
                             animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0, 0.5] }}
-                            transition={{ duration: 1, repeat: Infinity }}
+                            transition={{ duration: reduceMotion ? 0.01 : 0.8 }}
                           />
                         )}
                       </motion.button>

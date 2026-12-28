@@ -14,10 +14,10 @@ export const profile = {
   phone: "+91 91550 28525",
   avatar: "https://avatars.githubusercontent.com/u/95278277?v=4",
   summary:
-    "Build scalable, secure, high-performance backend systems using Java, Spring Boot, Microservices, REST APIs, SQL, Docker, and Cloud technologies.",
+    "Java backend engineer building Spring Boot services, secure APIs, distributed systems, and AI applications grounded in real data.",
   bio: [
-    "I am an MCA graduate and Java Backend Developer specializing in the Java & Spring Boot ecosystem. I focus on building production-grade microservices, secure REST APIs, and AI-powered RAG systems. My engineering approach is built on three pillars: Clean Code, Reliability, and Performance.",
-    "My work spans enterprise domains — hospital management, fintech expense tracking, ticket booking and distributed order systems — where correctness, authentication and query performance matter more than surface polish. I ship with Docker, PostgreSQL, Redis and CI pipelines wired in from day one.",
+    "I’m a Java backend engineer and MCA graduate focused on the systems behind useful products: Spring Boot services, secure APIs, data flows, and AI applications grounded in source material.",
+    "At PureEco Tech Solution, I work across microservices, Keycloak security, Redis performance, AWS delivery, and Spring AI search. Outside work, I build and document backend projects where reliability, clear interfaces, and thoughtful trade-offs matter.",
   ],
   links: {
     github: "https://github.com/imrajeevnayan",

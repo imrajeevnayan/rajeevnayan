@@ -160,8 +160,8 @@ export function Contact() {
           viewport={{ once: true }}
           className="text-4xl md:text-6xl font-bold tracking-tight mb-4"
         >
-          LET'S BUILD SOMETHING <br className="hidden xs:block" />
-          <span className="text-aurora">TOGETHER.</span>
+          Let's build something <br className="hidden xs:block" />
+          <span className="text-aurora">together.</span>
         </motion.h2>
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
@@ -170,7 +170,7 @@ export function Contact() {
           transition={{ delay: 0.1 }}
           className="text-muted-foreground text-lg max-w-xl"
         >
-          Have an idea, opportunity, or project in mind? <br className="hidden xs:block" />
+          Have a role, a hard engineering problem, or a project to discuss? <br className="hidden xs:block" />
           Let's connect.
         </motion.p>
         

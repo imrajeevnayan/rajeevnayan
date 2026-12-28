@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Search, Database, Cpu, ArrowRight, MessageCircle, PlayCircle, Loader2 } from "lucide-react";
 import { Section } from "./Section";
 
@@ -26,6 +26,7 @@ export function AiDemo({ onOpenAiChat }: { onOpenAiChat: () => void }) {
   const [query, setQuery] = useState(examples[0]?.query || "");
   const [isTyping, setIsTyping] = useState(false);
   const [showResult, setShowResult] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const runDemo = (exampleQuery: string) => {
     setQuery(exampleQuery);
@@ -33,22 +34,21 @@ export function AiDemo({ onOpenAiChat }: { onOpenAiChat: () => void }) {
     setShowResult(false);
     setIsTyping(false);
     
-    // Faster steps on mobile to keep user engaged or slower to save CPU? 
-    // Let's optimize for perceived speed by reducing delays slightly
-    setTimeout(() => {
-      setActiveStep(1); 
-      setTimeout(() => {
+    const pace = reduceMotion ? 0 : 280;
+    window.setTimeout(() => {
+      setActiveStep(1);
+      window.setTimeout(() => {
         setActiveStep(2);
-        setTimeout(() => {
+        window.setTimeout(() => {
           setActiveStep(3);
           setIsTyping(true);
-          setTimeout(() => {
+          window.setTimeout(() => {
             setShowResult(true);
             setIsTyping(false);
-          }, 1200);
-        }, 800);
-      }, 800);
-    }, 600);
+          }, pace);
+        }, pace);
+      }, pace);
+    }, pace);
   };
 
   const activeExample = examples.find(e => e.query === query) || examples[0];
@@ -56,9 +56,9 @@ export function AiDemo({ onOpenAiChat }: { onOpenAiChat: () => void }) {
   return (
     <Section 
       id="ai-demo" 
-      eyebrow="AI systems · architecture walkthrough"
-      title="Answers should show their work."
-      lead="Step through the retrieval pipeline behind a Spring AI PDF question answering project, from document ingestion to a context grounded response."
+      eyebrow="Spring AI · retrieval walkthrough"
+      title="Trace the evidence behind an answer."
+      lead="Follow a PDF question through ingestion, embeddings, pgvector retrieval, and a response grounded in matching source passages."
     >
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         {/* Step Visualization */}
@@ -101,8 +101,8 @@ export function AiDemo({ onOpenAiChat }: { onOpenAiChat: () => void }) {
             <div className="bg-surface-2/50 px-6 py-3 border-b border-border flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Illustrative pipeline trace</span>
               <div className="flex gap-1.5">
-                <div className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] text-emerald-500 font-mono uppercase tracking-tighter">Demo</span>
+                <div className={`size-2 rounded-full bg-emerald-500 ${reduceMotion ? "" : "animate-pulse"}`} />
+                <span className="text-[10px] text-emerald-500 font-mono uppercase tracking-tighter">Illustration</span>
               </div>
             </div>
             <div className="p-6 font-mono text-xs space-y-4 min-h-[220px]">

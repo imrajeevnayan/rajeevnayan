@@ -5,7 +5,7 @@ import { experience } from "@/data/portfolio";
 
 export function Experience() {
   return (
-    <Section id="experience" eyebrow="Professional Track" title="Career Timeline">
+    <Section id="experience" eyebrow="Experience" title="Production work, open-source practice.">
       <div className="relative space-y-6 before:absolute before:top-2 before:bottom-2 before:left-[15px] before:w-px before:bg-border md:before:left-[19px]">
         {experience.map((exp, i) => (
           <motion.article

@@ -7,7 +7,7 @@ const icons = [Waypoints, Boxes, Database, ShieldCheck];
 
 export function About() {
   return (
-    <Section id="about" eyebrow="Engineering Philosophy" title={<>Backend engineering, done deliberately</>}>
+    <Section id="about" eyebrow="How I work" title={<>Build the system around the problem.</>}>
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="flex flex-col items-center lg:items-start space-y-8 lg:col-span-5">
           <motion.div 

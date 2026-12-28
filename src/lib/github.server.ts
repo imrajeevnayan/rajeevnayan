@@ -21,7 +21,7 @@ export type GithubStats = {
   totalForks: number;
   languages: { name: string; count: number; percent: number }[];
   repos: GithubRepo[];
-  contributions: { total: number; lastYear: number; currentStreak: number; bestDay: number };
+  contributions: { total: number; lastYear: number; currentStreak: number; bestDay: number } | null;
   recent: { name: string; url: string; updated_at: string; language: string | null }[];
   stale: boolean;
 };
@@ -34,7 +34,7 @@ export const emptyStats: GithubStats = {
   totalForks: 0,
   languages: [],
   repos: [],
-  contributions: { total: 0, lastYear: 0, currentStreak: 0, bestDay: 0 },
+  contributions: null,
   recent: [],
   stale: true,
 };
@@ -68,7 +68,7 @@ async function fetchContributions() {
     return { total: lastYear, lastYear, currentStreak, bestDay };
   } catch (err) {
     console.error("[github] contributions unavailable:", err);
-    return { total: 0, lastYear: 0, currentStreak: 0, bestDay: 0 };
+    return null;
   }
 }
 

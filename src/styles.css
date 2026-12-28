@@ -245,7 +245,7 @@
   border: 1px solid var(--border);
   backdrop-filter: blur(24px) saturate(140%);
   box-shadow: var(--shadow-card);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
 }
 
 @utility glow-ring {
@@ -310,7 +310,7 @@
 }
 
 @utility animate-float-slow {
-  animation: float-slow 7s ease-in-content infinite;
+  animation: float-slow 7s ease-in-out infinite;
 }
 
 @utility animate-marquee {
@@ -351,4 +351,89 @@
   );
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--aurora-1) 25%, transparent),
     0 20px 60px -20px color-mix(in oklab, var(--aurora-1) 55%, transparent);
+}
+
+
+/* Editorial portfolio finish: quiet section rhythm, legible focus, and restrained motion. */
+.portfolio-section {
+  --section-accent: color-mix(in oklab, var(--aurora-1) 18%, transparent);
+}
+
+.portfolio-section:nth-of-type(odd) {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 15%, transparent), transparent 55%);
+}
+
+.portfolio-section::before {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: min(80rem, calc(100% - 3rem));
+  height: 1px;
+  content: "";
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--border) 18%, color-mix(in oklab, var(--aurora-1) 22%, var(--border)) 50%, var(--border) 82%, transparent);
+  pointer-events: none;
+}
+
+.section-heading h2 {
+  text-wrap: balance;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--aurora-1) 28%, var(--border));
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--aurora-2);
+  outline-offset: 3px;
+}
+
+.project-case-study {
+  margin-top: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--surface) 52%, transparent);
+}
+
+.project-case-study > summary {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--foreground);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.project-case-study > summary::-webkit-details-marker { display: none; }
+.project-case-study > summary::after {
+  content: "+";
+  color: var(--aurora-2);
+  font: 500 1.25rem/1 var(--font-mono);
+  transition: transform 180ms ease;
+}
+.project-case-study[open] > summary::after { transform: rotate(45deg); }
+.project-case-study__content { padding: 0 1rem 1rem; }
+
+@keyframes signal-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: .24; }
+  50% { transform: translate3d(0, -8px, 0); opacity: .38; }
+}
+
+.hero-signal {
+  animation: signal-drift 5.5s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .portfolio-section::before { width: calc(100% - 2rem); }
+  .glass-card:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-signal { animation: none; }
+  .project-case-study > summary::after { transition: none; }
 }

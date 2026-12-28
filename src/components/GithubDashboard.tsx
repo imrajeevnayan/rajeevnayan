@@ -37,14 +37,14 @@ export function GithubDashboard() {
     { label: "Public repositories", value: githubData.publicRepos, icon: FolderGit2 },
     { label: "Stars earned", value: githubData.totalStars, icon: Star },
     { label: "Followers", value: githubData.followers, icon: Users },
-    { label: "Recent Contributions", value: githubData.contributions.lastYear, icon: GitFork },
+    { label: "Recent Contributions", value: githubData.contributions?.lastYear ?? null, icon: GitFork },
   ];
 
   return (
     <Section
       id="github"
-      eyebrow="Open Source Contributions"
-      title="Live activity from @imrajeevnayan"
+      eyebrow="Open source & developer activity"
+      title="The work stays public."
       lead={githubData.stale ? "Live GitHub data is temporarily unavailable. Repository links remain available below." : "Repository, star, language, and activity details are fetched from GitHub and cached."}
     >
       <div className="grid gap-4 xs:grid-cols-2 lg:grid-cols-4">
@@ -59,7 +59,7 @@ export function GithubDashboard() {
           >
             <s.icon className="size-4 text-aurora-1" strokeWidth={1.6} />
             <p className="mt-5 text-4xl font-semibold tracking-tight">
-              {githubData.stale ? "—" : <Counter value={s.value} />}
+              {githubData.stale || s.value === null ? "—" : <Counter value={s.value} />}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">{s.label}</p>
           </motion.div>
@@ -150,13 +150,13 @@ export function GithubDashboard() {
           <h3 className="mb-4 text-sm font-semibold tracking-wide uppercase">Contribution graph</h3>
           <div className="mb-4 grid grid-cols-3 gap-3">
             {[
-              { label: "Last 12 months", value: githubData.contributions.lastYear },
-              { label: "Current streak", value: githubData.contributions.currentStreak },
-              { label: "Best day", value: githubData.contributions.bestDay },
+              { label: "Last 12 months", value: githubData.contributions?.lastYear ?? null },
+              { label: "Current streak", value: githubData.contributions?.currentStreak ?? null },
+              { label: "Best day", value: githubData.contributions?.bestDay ?? null },
             ].map((c) => (
               <div key={c.label} className="rounded-lg border border-border bg-surface-2/40 p-3">
                 <p className="font-mono text-lg font-semibold tracking-tight">
-                  <Counter value={c.value} />
+                  {c.value === null ? "—" : <Counter value={c.value} />}
                 </p>
                 <p className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">{c.label}</p>
               </div>

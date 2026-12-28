@@ -7,9 +7,9 @@ export function Certifications() {
   return (
     <Section
       id="certifications"
-      eyebrow="Industry Verification"
-      title="Verified certifications & coding profiles"
-      lead="Each certificate links to its HackerRank verification page."
+      eyebrow="Proof of practice"
+      title="Credentials and coding profiles."
+      lead="Open each credential or profile directly to see the source."
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {certifications.map((c, i) => (

@@ -86,9 +86,9 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      eyebrow="Featured Work"
-      title="Architectural Deep Dives"
-      lead="GitHub stars, forks, languages, and repository activity are loaded from GitHub and cached when available."
+      eyebrow="Selected engineering work"
+      title="What I built, and why it works that way."
+      lead="Explore the problem, architecture, trade-offs, and source behind each project. Repository activity and social proof come from GitHub."
     >
       <div>
         <div className="mb-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
@@ -203,8 +203,11 @@ export function Projects() {
                 {p.description}
               </p>
 
+              <details className="project-case-study">
+                <summary>Explore engineering case study</summary>
+                <div className="project-case-study__content">
               {study ? (
-                <div className="mt-6 grid gap-4 lg:grid-cols-2">
+                <div className="mt-3 grid gap-4 lg:grid-cols-2">
                   <div className="rounded-2xl border border-border/50 bg-background/30 p-5 ring-1 ring-white/5 transition-colors group-hover:border-border/80">
                     <h4 className="font-mono text-[10px] font-bold tracking-[0.15em] text-muted-foreground uppercase">
                       The Challenge
@@ -273,6 +276,8 @@ export function Projects() {
                   </div>
                 </div>
               ) : null}
+                </div>
+              </details>
 
               <div className="mt-8 flex flex-wrap gap-2">
                 {p.stack.map((s) => (

@@ -34,17 +34,17 @@ export function CodingProblemSolving() {
   };
 
   const snapshot = [
-    { label: "Problems Solved", value: stats.summary.totalSolved > 0 ? `${stats.summary.totalSolved}+` : "0" },
+    { label: "Problems Solved", value: stats.summary.totalSolved > 0 ? `${stats.summary.totalSolved}+` : "—" },
     { label: "Coding Platforms", value: stats.summary.platformCount },
-    { label: "Problem Solving", value: stats.summary.activeStatus },
+    { label: "Profile links", value: stats.summary.platformCount },
   ];
 
 
   return (
     <Section
       id="coding"
-      eyebrow="Coding & Problem Solving"
-      title="Consistent practice in Data Structures, Algorithms and problem solving."
+      eyebrow="Problem solving"
+      title="A steady practice in algorithms and fundamentals."
     >
       <div className="mb-6 flex flex-wrap items-center justify-center sm:justify-end gap-4 font-mono text-[10px] text-muted-foreground uppercase tracking-widest text-center sm:text-right">
         <div className="flex items-center gap-2">
@@ -165,30 +165,9 @@ export function CodingProblemSolving() {
         >
           {stats.codolio.totalSolved > 0 ? (
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="glass-card bg-surface-2/40 p-4 text-center">
-                   <div className="text-2xl font-bold">{stats.codolio.totalSolved}</div>
-                   <div className="text-[9px] uppercase tracking-wider text-muted-foreground">Solved</div>
-                </div>
-                <div className="glass-card bg-surface-2/40 p-4 text-center">
-                   <div className="text-2xl font-bold">{stats.codolio.activeDays || 0}</div>
-                   <div className="text-[9px] uppercase tracking-wider text-muted-foreground">Active Days</div>
-                </div>
-              </div>
-              
-              <div className="grid grid-cols-3 gap-2">
-                <div className="text-center">
-                  <div className="text-sm font-bold text-aurora-1">{stats.codolio.totalSubmissions || 0}</div>
-                  <div className="text-[8px] uppercase text-muted-foreground">Subs</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-sm font-bold text-aurora-2">{stats.codolio.maxStreak || 0}</div>
-                  <div className="text-[8px] uppercase text-muted-foreground">Max Streak</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-sm font-bold text-emerald-500">{stats.codolio.currentStreak || 0}</div>
-                  <div className="text-[8px] uppercase text-muted-foreground">Current</div>
-                </div>
+              <div className="glass-card bg-surface-2/40 p-4 text-center">
+                <div className="text-2xl font-bold">{stats.codolio.totalSolved}</div>
+                <div className="text-[9px] uppercase tracking-wider text-muted-foreground">Solved on linked profile</div>
               </div>
               
               <div className="mt-4 flex flex-col items-center justify-center py-2 text-center">

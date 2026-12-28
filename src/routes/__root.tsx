@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { MotionConfig } from "motion/react";
 import { usePostHog } from "@/hooks/use-posthog";
 import { AccessibilityProvider } from "@/hooks/use-accessibility";
 import { AccessibilityPanel } from "@/components/AccessibilityPanel";
@@ -149,14 +150,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AccessibilityProvider>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-        <Toaster />
-        <AccessibilityPanel />
-        <SpeedInsights />
-        <Analytics />
-      </AccessibilityProvider>
+      <MotionConfig reducedMotion="user">
+        <AccessibilityProvider>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <Toaster />
+          <AccessibilityPanel />
+          <SpeedInsights />
+          <Analytics />
+        </AccessibilityProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }
