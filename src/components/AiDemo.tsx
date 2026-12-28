@@ -56,9 +56,9 @@ export function AiDemo() {
   return (
     <Section 
       id="ai-demo" 
-      eyebrow="AI / RAG Integration" 
-      title="How Rajeev AI Works"
-      lead="An interactive look at the Retrieval-Augmented Generation pipeline powering the AI assistant on this site."
+      eyebrow="AI systems · architecture walkthrough"
+      title="Answers should show their work."
+      lead="Step through the retrieval pipeline behind a Spring AI PDF question answering project, from document ingestion to a context grounded response."
     >
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         {/* Step Visualization */}
@@ -99,10 +99,10 @@ export function AiDemo() {
 
           <div className="glass-card rounded-2xl overflow-hidden border border-aurora-1/20 shadow-2xl">
             <div className="bg-surface-2/50 px-6 py-3 border-b border-border flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Live Pipeline Trace</span>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Illustrative pipeline trace</span>
               <div className="flex gap-1.5">
                 <div className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] text-emerald-500 font-mono uppercase tracking-tighter">Active</span>
+                <span className="text-[10px] text-emerald-500 font-mono uppercase tracking-tighter">Demo</span>
               </div>
             </div>
             <div className="p-6 font-mono text-xs space-y-4 min-h-[220px]">
@@ -158,7 +158,7 @@ export function AiDemo() {
               ))}
             </div>
             <p className="mt-6 text-[11px] text-muted-foreground leading-relaxed">
-              This simulation demonstrates how the backend uses <strong>pgvector</strong> for vector storage and <strong>Spring AI</strong> to orchestrate the retrieval flow, ensuring the AI assistant doesn't hallucinate and stays grounded in Rajeev's actual professional data.
+              This scripted walkthrough illustrates the project architecture; it does not call a model. The implementation uses <strong>pgvector</strong> for vector storage and <strong>Spring AI</strong> for retrieval orchestration. Grounding improves relevance, but still needs evaluation against real queries and documents.
             </p>
           </div>
           

@@ -105,12 +105,14 @@ npm run preview
 ## ☁️ Deployment Guide
 
 ### Option 1: Automatic Git Deployments via Vercel (Recommended)
-This codebase is fully preconfigured for Vercel using the Vite Nitro builder:
+This codebase uses the Nitro Vercel preset to build the full-stack app as a Vercel deployment:
 1. Go to [Vercel](https://vercel.com) and sign in.
 2. Click **Add New Project** and import the `imrajeevnayan/rajeevnayan` GitHub repository.
-3. The framework will automatically be detected as a custom Nitro/SSR build.
-4. Set the **Build Command** to `npm run build` and **Output Directory** to `.output/public`.
+3. Use `npm run build` as the build command and Node.js 24.x as the runtime.
+4. Leave the output directory unset so Vercel can use Nitro's generated server and asset output.
 5. Every push to your `main` branch will now automatically build and deploy.
+
+Add the required `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` values in Vercel Project Settings → Environment Variables for each environment that needs the Supabase integration. These `VITE_` values are public client configuration, so never put service-role keys there.
 
 ### Option 2: Deployment via Cloudflare Pages
 To build and deploy directly to Cloudflare Pages:

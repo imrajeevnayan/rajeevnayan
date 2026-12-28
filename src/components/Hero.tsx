@@ -1,269 +1,141 @@
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Database, FileSearch, Layers3, Mail, ShieldCheck } from "lucide-react";
 import { trackEvent } from "@/hooks/use-posthog";
-import { IdentityCard } from "./IdentityCard";
-import { JavaAnimation } from "./JavaAnimation";
-import { Magnetic } from "./Magnetic";
-import { profile, rotatingTitles } from "@/data/portfolio";
+import { profile } from "@/data/portfolio";
 import resumeAsset from "@/assets/rajeev-nayan-resume.pdf.asset.json";
 
-
-function Typewriter() {
-  const prefersReducedMotion = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [text, setText] = useState(rotatingTitles[0] || "");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [animationEnabled, setAnimationEnabled] = useState(true);
-  
-  // Configurable speeds (ms)
-  const TYPING_SPEED = 80;
-  const DELETING_SPEED = 40;
-  const PAUSE_AFTER_TYPE = 1500;
-  const PAUSE_BEFORE_NEXT = 500;
-
-  useEffect(() => {
-    // If motion is reduced or animation is disabled, ensure we show the full text
-    if (prefersReducedMotion || !animationEnabled) {
-      setText(rotatingTitles[index] || "");
-      return;
-    }
-
-    // Initialize with a slice of the text for the first render to avoid flash if needed,
-    // but the effect should handle the typing.
-    const fullText = rotatingTitles[index] || "";
-    let timer: ReturnType<typeof setTimeout>;
-    
-    if (isDeleting) {
-      timer = setTimeout(() => {
-        setText((prev) => prev.slice(0, -1));
-        if (text === "") {
-          setIsDeleting(false);
-          setIndex((prev) => (prev + 1) % rotatingTitles.length);
-        }
-      }, text === "" ? PAUSE_BEFORE_NEXT : DELETING_SPEED);
-    } else {
-      timer = setTimeout(() => {
-        setText(fullText.slice(0, text.length + 1));
-        if (text.length + 1 >= fullText.length) {
-          setTimeout(() => setIsDeleting(true), PAUSE_AFTER_TYPE);
-        }
-      }, TYPING_SPEED);
-    }
-    
-    return () => clearTimeout(timer);
-  }, [text, isDeleting, index, prefersReducedMotion, animationEnabled]);
-
-  // Set initial text correctly for non-animated states to avoid empty flashes
-  useEffect(() => {
-    if (prefersReducedMotion || !animationEnabled) {
-      setText(rotatingTitles[index] || "");
-    }
-  }, [prefersReducedMotion, animationEnabled, index]);
-
-  const shouldAnimate = !prefersReducedMotion && animationEnabled;
-
-  return (
-    <div className="flex items-center gap-3 justify-center lg:justify-start">
-      <span 
-        className="font-mono text-aurora-2 whitespace-nowrap inline-flex items-center min-h-[1.5em]" 
-        data-testid="typewriter-text"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {text}
-        {shouldAnimate && (
-          <motion.span 
-            animate={{ opacity: [1, 0] }}
-            transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-            className="inline-block ml-1 w-[2px] h-[1.2em] bg-aurora-1 shadow-[0_0_8px_rgba(var(--aurora-1-rgb),0.5)]"
-          />
-        )}
-      </span>
-      
-      {!prefersReducedMotion && (
-        <button
-          onClick={() => setAnimationEnabled(!animationEnabled)}
-          className="glass-card flex size-6 items-center justify-center rounded-md border border-border/50 text-[10px] text-muted-foreground transition-all hover:bg-secondary hover:text-aurora-1 active:scale-95"
-          aria-label={animationEnabled ? "Disable typing animation" : "Enable typing animation"}
-          title={animationEnabled ? "Pause animation" : "Play animation"}
-        >
-          {animationEnabled ? (
-            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-          ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          )}
-        </button>
-      )}
-    </div>
-  );
-}
-
-const stats = [
-  { value: "69", label: "Public repos" },
-  { value: "15+", label: "REST endpoints shipped" },
-  { value: "30%", label: "API latency reduced" },
+const pipeline = [
+  { icon: FileSearch, label: "Document", detail: "PDF ingestion" },
+  { icon: Layers3, label: "Chunk + embed", detail: "Spring AI" },
+  { icon: Database, label: "Retrieve", detail: "pgvector" },
+  { icon: ShieldCheck, label: "Answer", detail: "Grounded in context" },
 ];
 
+const proof = [
+  { value: "30%", label: "lower API latency", note: "Redis + query tuning" },
+  { value: "4", label: "Spring services", note: "deployed with Docker" },
+  { value: "15+", label: "secure endpoints", note: "JWT + OAuth2" },
+];
 
-const floatingTech = ["Java", "Spring Boot", "PostgreSQL", "Redis", "Docker", "JWT", "Hibernate", "AWS"];
-
-export function Hero({ onOpenTerminal }: { onOpenTerminal?: () => void }) {
-  const prefersReducedMotion = useReducedMotion();
+export function Hero() {
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section 
-      className="relative flex min-h-svh items-center overflow-hidden pt-32 pb-20 md:pt-44 lg:pt-36"
-    >
-      <div className="section-shell relative z-10 grid items-center gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="glass inline-flex min-h-11 items-center gap-2 rounded-full px-3 py-1.5 text-xs text-muted-foreground"
-          >
-            <span className="size-1.5 rounded-full bg-chart-5" />
-            Available for backend engineering roles · {profile.location}
-          </motion.div>
+    <section className="relative overflow-hidden pb-20 pt-32 sm:pb-24 sm:pt-40 lg:pb-28 lg:pt-36">
+      <div aria-hidden="true" className="pointer-events-none absolute right-[-15rem] top-12 size-[34rem] rounded-full bg-aurora-1/10 blur-[100px]" />
+      <div className="section-shell relative z-10">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+          <div className="max-w-3xl">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground"
+            >
+              <span className="size-2 rounded-full bg-chart-5" />
+              Backend engineering <span className="text-border">/</span> AI systems
+            </motion.div>
 
-          <motion.h1
-            initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 text-4xl font-bold tracking-tight text-balance sm:text-6xl lg:text-[5rem] lg:leading-[1]"
-          >
-            Hi, I&apos;m <span className="text-aurora">{profile.name}</span>
-          </motion.h1>
+            <motion.h1
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.04 }}
+              className="max-w-4xl text-[clamp(3.2rem,6.4vw,5.8rem)] font-semibold leading-[0.94] tracking-[-0.065em] text-balance"
+            >
+              I build the systems behind <span className="text-aurora">useful AI.</span>
+            </motion.h1>
 
-          <motion.p
-            initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 text-2xl font-medium sm:text-3xl"
-          >
-            <span className="text-balance">{profile.role}</span>
-          </motion.p>
+            <motion.p
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.12 }}
+              className="mt-7 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+            >
+              I&apos;m {profile.name}, a Java backend engineer building reliable APIs, distributed services, and retrieval systems that connect language models to real data.
+            </motion.p>
 
-          <div className="mt-3 text-sm text-muted-foreground sm:text-base min-h-[1.5em]">
-            <Typewriter />
-          </div>
-
-          <motion.p
-            initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-xl leading-relaxed text-muted-foreground"
-          >
-            Building dependable backend systems and AI powered products, from clear API contracts to the data and infrastructure behind them.
-          </motion.p>
-
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-3"
-          >
-            <Magnetic strength={0.2}>
-              <a
-                href="#projects"
-                className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-bold text-background transition-all sm:hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-black/10"
-              >
-                View Projects
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background transition-transform hover:-translate-y-0.5">
+                Explore selected work <ArrowDownRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
-            </Magnetic>
-            <Magnetic strength={0.2}>
-              <a
-                href="#contact"
-                className="glass inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:bg-secondary sm:hover:scale-[1.02] active:scale-[0.98]"
-                onClick={() => trackEvent("hero_contact_clicked")}
-              >
-
-                Get in Touch
-                <Mail className="size-4" />
+              <a href="#ai-demo" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border px-5 text-sm font-medium transition-colors hover:bg-secondary">
+                See the RAG walkthrough <ArrowUpRight className="size-4 text-aurora-2" />
               </a>
-            </Magnetic>
-            <Magnetic strength={0.2}>
-              <a
-                href={resumeAsset.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="glass inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-3 text-sm font-medium transition-colors hover:bg-secondary"
-              >
-                <Download className="size-4" />
+              <a href={resumeAsset.url} target="_blank" rel="noreferrer noopener" className="min-h-12 px-3 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
                 Resume
               </a>
-            </Magnetic>
-            <Magnetic strength={0.2}>
-              <button
-                onClick={onOpenTerminal}
-                className="glass inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-3 text-sm font-medium transition-colors hover:bg-secondary"
-              >
-                <span className="font-mono text-aurora-1">&gt;_</span>
-                Terminal
-              </button>
-            </Magnetic>
-          </motion.div>
+            </div>
 
-          <motion.dl
-            initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-8"
+            <div className="mt-11 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/70 pt-5 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-2"><span className="size-1.5 rounded-full bg-chart-5" />Open to backend engineering roles</span>
+              <span className="hidden text-border sm:inline">/</span>
+              <span>{profile.location}</span>
+              <a href={`mailto:${profile.email}`} onClick={() => void trackEvent("hero_contact_clicked")} className="inline-flex items-center gap-1.5 text-foreground underline-offset-4 hover:underline">
+                <Mail className="size-3.5" /> Start a conversation
+              </a>
+            </div>
+          </div>
+
+          <motion.aside
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            aria-label="Featured AI engineering project: PDF RAG with Spring AI"
+            className="relative mx-auto w-full max-w-[570px]"
           >
-            {stats.map((s) => (
-              <div key={s.label}>
-                <dt className="text-xl font-semibold tracking-tight sm:text-3xl">{s.value}</dt>
-                <dd className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">{s.label}</dd>
+            <div className="absolute -inset-3 rounded-[2rem] border border-aurora-1/15 rotate-2" />
+            <div className="relative overflow-hidden rounded-[1.65rem] border border-border bg-surface-1/90 p-5 shadow-2xl sm:p-7">
+              <div className="flex items-center justify-between border-b border-border/70 pb-4">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex size-8 items-center justify-center rounded-xl bg-aurora-1/10 text-aurora-2"><Layers3 className="size-4" /></span>
+                  <div>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Selected build / 01</p>
+                    <p className="mt-0.5 text-xs font-medium">AI engineering</p>
+                  </div>
+                </div>
+                <span className="rounded-full border border-chart-5/30 bg-chart-5/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-chart-5">Spring AI</span>
               </div>
-            ))}
-          </motion.dl>
+
+              <div className="py-7 sm:py-9">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-aurora-2">PDF RAG · project architecture</p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Answers with a paper trail.</h2>
+                <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">A document pipeline that retrieves relevant passages before the model responds.</p>
+              </div>
+
+              <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {pipeline.map(({ icon: Icon, label, detail }, index) => (
+                  <li key={label} className="relative min-h-[104px] rounded-xl border border-border/70 bg-background/65 p-3">
+                    <span className="font-mono text-[9px] text-muted-foreground/70">0{index + 1}</span>
+                    <Icon aria-hidden="true" className="mt-2 size-4 text-aurora-2" strokeWidth={1.7} />
+                    <p className="mt-2 text-[11px] font-semibold">{label}</p>
+                    <p className="mt-0.5 font-mono text-[9px] text-muted-foreground">{detail}</p>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {["Java", "Spring Boot", "pgvector"].map((item) => <span key={item} className="rounded-full bg-secondary px-2.5 py-1 font-mono text-[9px] text-muted-foreground">{item}</span>)}
+                </div>
+                <a href={`${profile.links.github}/pdf-rag-spring-ai`} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-aurora-2">
+                  Inspect the source <ArrowUpRight className="size-3.5" />
+                </a>
+              </div>
+            </div>
+          </motion.aside>
         </div>
 
-        <div className="relative lg:col-span-5 flex flex-col items-center">
-          {/* Glowing Orb - Animated for standard users, static for reduced motion */}
-          <div className="absolute left-1/2 top-1/2 -z-10 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-aurora-1/20 blur-3xl" />
-          
-          <div className="w-full max-w-[420px] space-y-4">
-            <IdentityCard />
-            <motion.div
-              initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.8 }}
-              className="relative"
-            >
-              <JavaAnimation />
-              
-              {/* Connection Line */}
-              <div className="absolute -top-4 left-1/2 -z-10 h-4 w-px bg-gradient-to-b from-aurora-1/20 to-aurora-1/40" />
-            </motion.div>
-          </div>
-
-
-
-
-          <div className="mt-8 flex flex-wrap justify-center gap-2">
-            {floatingTech.map((t, i) => (
-              <motion.span
-                key={t}
-                initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5 + i * 0.05 }}
-                className="rounded-lg border border-border px-2.5 py-1 font-mono text-[11px] text-muted-foreground hover:border-aurora-1/30 transition-colors"
-              >
-                {t}
-              </motion.span>
-            ))}
-          </div>
-        </div>
+        <dl className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border sm:grid-cols-3">
+          {proof.map((item) => (
+            <div key={item.label} className="bg-background/85 px-5 py-5 sm:px-7">
+              <dt className="text-sm text-muted-foreground">{item.label}</dt>
+              <dd className="mt-2 flex items-baseline gap-2">
+                <span className="text-3xl font-semibold tracking-tight">{item.value}</span>
+                <span className="font-mono text-[10px] text-muted-foreground">{item.note}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

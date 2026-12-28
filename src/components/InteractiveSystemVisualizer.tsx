@@ -1,14 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   Database, 
   Cpu, 
   Layers, 
   Zap, 
-  Activity, 
   ShieldCheck, 
   Share2,
-  HardDrive,
   RefreshCw,
   Server
 } from "lucide-react";
@@ -24,26 +22,6 @@ const COMPONENTS = [
 export function InteractiveSystemVisualizer() {
   const [activeComp, setActiveComp] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [metrics, setMetrics] = useState({
-    latency: 12,
-    throughput: 450,
-    cpu: 18,
-    heap: 240
-  });
-
-  // Simulate live metrics
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setMetrics(prev => ({
-        latency: Math.max(2, prev.latency + (Math.random() - 0.5) * 2),
-        throughput: Math.max(100, prev.throughput + (Math.random() - 0.5) * 20),
-        cpu: Math.max(5, Math.min(95, prev.cpu + (Math.random() - 0.5) * 5)),
-        heap: Math.max(100, Math.min(1024, prev.heap + (Math.random() - 0.5) * 10))
-      }));
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
-
   const triggerRequest = () => {
     if (isProcessing) return;
     setIsProcessing(true);
@@ -53,16 +31,16 @@ export function InteractiveSystemVisualizer() {
   return (
     <Section 
       id="system-visualizer" 
-      eyebrow="Architectural Playground" 
-      title="High-Performance Backend Sandbox"
-      lead="Interactive visualization of a production-grade Java microservice stack. Click components to inspect internal state or trigger a request flow."
+      eyebrow="Architecture walkthrough · simulation"
+      title="Follow a request through the stack."
+      lead="Explore an illustrative Java service architecture. Select a component for its role, then run a sample request through the flow."
     >
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Interactive Architecture Map */}
         <div className="lg:col-span-8 glass-card rounded-3xl p-8 relative overflow-hidden min-h-[400px]">
           <div className="absolute top-6 left-8 flex items-center gap-2">
             <Server className="size-4 text-aurora-1" />
-            <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Cluster: us-east-1</span>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Illustrative service flow</span>
           </div>
 
           <div className="flex flex-col items-center justify-center h-full gap-12 mt-4">
@@ -150,20 +128,19 @@ export function InteractiveSystemVisualizer() {
           </div>
         </div>
 
-        {/* Telemetry Panel */}
+        {/* Architecture notes */}
         <div className="lg:col-span-4 space-y-4">
           <div className="glass-card rounded-3xl p-6 border-aurora-1/20">
             <h3 className="font-semibold text-sm mb-4 flex items-center gap-2">
-              <Activity className="size-4 text-aurora-1" />
-              System Metrics
+              <Layers className="size-4 text-aurora-1" />
+              Design concerns
             </h3>
-            
-            <div className="space-y-5">
-              <MetricItem label="P99 Latency" value={`${metrics.latency.toFixed(1)}ms`} color="text-aurora-1" />
-              <MetricItem label="Throughput" value={`${metrics.throughput.toFixed(0)} rps`} color="text-aurora-2" />
-              <MetricItem label="CPU Load" value={`${metrics.cpu.toFixed(1)}%`} color="text-rose-500" />
-              <MetricItem label="Heap Usage" value={`${metrics.heap.toFixed(0)}MB`} color="text-amber-500" />
+            <div className="space-y-3 text-xs text-muted-foreground">
+              <p><span className="font-medium text-foreground">Gateway</span> applies authentication and rate limits.</p>
+              <p><span className="font-medium text-foreground">Service</span> owns the business rules and request lifecycle.</p>
+              <p><span className="font-medium text-foreground">Redis + PostgreSQL</span> separate fast reads from durable storage.</p>
             </div>
+            <p className="mt-5 border-t border-border pt-4 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Illustration only · no live cluster or telemetry connected</p>
           </div>
 
           <AnimatePresence mode="wait">
@@ -184,22 +161,12 @@ export function InteractiveSystemVisualizer() {
                   </div>
                   <div>
                     <h4 className="font-bold text-sm">{COMPONENTS.find(c => c.id === activeComp)?.name}</h4>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Active Component</p>
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Component role</p>
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed mb-4">
                   {COMPONENTS.find(c => c.id === activeComp)?.desc}
                 </p>
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-muted-foreground">Status:</span>
-                    <span className="text-emerald-500 font-bold">HEALTHY</span>
-                  </div>
-                  <div className="flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-muted-foreground">Version:</span>
-                    <span className="text-foreground">v2.4.0-STABLE</span>
-                  </div>
-                </div>
               </motion.div>
             ) : (
               <div className="glass-card rounded-3xl p-8 border-dashed border-border flex flex-col items-center justify-center text-center opacity-60">
@@ -211,14 +178,5 @@ export function InteractiveSystemVisualizer() {
         </div>
       </div>
     </Section>
-  );
-}
-
-function MetricItem({ label, value, color }: { label: string, value: string, color: string }) {
-  return (
-    <div className="flex items-center justify-between">
-      <span className="text-xs text-muted-foreground font-medium">{label}</span>
-      <span className={`font-mono text-sm font-bold ${color}`}>{value}</span>
-    </div>
   );
 }

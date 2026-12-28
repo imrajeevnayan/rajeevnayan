@@ -25,9 +25,9 @@ import { Terminal } from "@/components/Terminal";
 import { profile, featuredProjects } from "@/data/portfolio";
 import { trackEvent } from "@/hooks/use-posthog";
 
-const title = "Rajeev Nayan | Java Backend Engineer & System Architect";
+const title = "Rajeev Nayan | Backend Engineer & AI Systems";
 const description =
-  "Senior software engineering portfolio of Rajeev Nayan. Expertise in Java 21, Spring Boot 3, Microservices, Distributed Systems, and AI/RAG architectures. Demonstrating high-performance backend systems through live GitHub metrics and technical case studies.";
+  "Rajeev Nayan is a Java backend engineer building dependable APIs, Spring Boot services, and retrieval systems that connect AI to real data. Explore project architecture, engineering decisions, and source code.";
 
 
 
@@ -163,7 +163,7 @@ function Index() {
       <Terminal open={terminalOpen} onClose={() => setTerminalOpen(false)} />
 
       <main>
-        <Hero onOpenTerminal={() => setTerminalOpen(true)} />
+        <Hero />
         <Suspense fallback={<div className="section-shell h-32" aria-hidden />}>
           <About />
           <TechStack />
