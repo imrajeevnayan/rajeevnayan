@@ -12,19 +12,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 20
+          bun-version: latest
           
       - name: Install dependencies
-        run: npm install
+        run: bun install --frozen-lockfile
         
       - name: Build project
-        run: npm run build
+        run: bun run build
         
       - name: Start dev server
-        run: npm run dev & sleep 10
+        run: |
+          bun run dev -- --host 127.0.0.1 --port 8080 > /tmp/portfolio-dev.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8080/ > /dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail http://127.0.0.1:8080/ > /dev/null
         
       - name: Setup Python
         uses: actions/setup-python@v5

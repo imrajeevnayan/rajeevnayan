@@ -12,6 +12,9 @@ dist
 dist-ssr
 .output
 .vercel
+.playwright/
+playwright-report/
+test-results/
 .vinxi
 .tanstack/**
 .nitro

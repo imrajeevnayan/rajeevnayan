@@ -11,7 +11,13 @@ export function CodingProblemSolving() {
   const [isRefreshing, setIsRefreshing] = React.useState(false);
   const [cooldownMessage, setCooldownMessage] = React.useState<string | null>(null);
   
-  const lastUpdated = new Date(stats.summary.lastUpdated).toLocaleTimeString();
+  const lastUpdated = new Date(stats.summary.lastUpdated).toLocaleTimeString("en-US", {
+    timeZone: "UTC",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
 
   const handleManualRefresh = async () => {
     setIsRefreshing(true);
@@ -172,7 +178,7 @@ export function CodingProblemSolving() {
               
               <div className="mt-4 flex flex-col items-center justify-center py-2 text-center">
                 <img 
-                  src={`https://raw.githubusercontent.com/imrajeevnayan/imrajeevnayan/main/dsa-stats/codolio.svg?t=${Date.now()}`} 
+                  src="https://raw.githubusercontent.com/imrajeevnayan/imrajeevnayan/main/dsa-stats/codolio.svg"
                   alt="Codolio Contribution Heatmap"
                   className="w-full rounded-lg bg-white/5 p-1 invert dark:invert-0 opacity-80"
                   loading="lazy"

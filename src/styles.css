@@ -2,6 +2,24 @@
 @import "tw-animate-css";
 @source "../src";
 
+.typewriter-caret::after {
+  content: "";
+  display: inline-block;
+  height: 0.82em;
+  margin-left: 0.06em;
+  border-right: 0.07em solid currentColor;
+  vertical-align: -0.04em;
+  animation: typewriter-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes typewriter-blink {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-caret::after { animation: none; }
+}
+
 /* High Contrast & Reduced Motion Overrides */
 :root.high-contrast {
   --foreground: oklch(1 0 0);

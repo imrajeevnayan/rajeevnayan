@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Database, FileSearch, Layers3, Mail, ShieldCheck } from "lucide-react";
 import { trackEvent } from "@/hooks/use-posthog";
 import { profile } from "@/data/portfolio";
@@ -16,8 +17,34 @@ const proof = [
   { value: "15+", label: "secure endpoints", note: "JWT + OAuth2" },
 ];
 
+const typewriterPhrases = ["intelligent solutions", "reliable AI systems", "backend platforms"];
+
 export function Hero() {
   const reduceMotion = useReducedMotion();
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [typedText, setTypedText] = useState(typewriterPhrases[0]);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+
+    const phrase = typewriterPhrases[phraseIndex];
+    const delay = isDeleting ? 32 : typedText === phrase ? 1400 : 48;
+    const timeout = window.setTimeout(() => {
+      if (isDeleting && typedText.length > 0) {
+        setTypedText((current) => current.slice(0, -1));
+      } else if (isDeleting) {
+        setIsDeleting(false);
+        setPhraseIndex((current) => (current + 1) % typewriterPhrases.length);
+      } else if (typedText === phrase) {
+        setIsDeleting(true);
+      } else {
+        setTypedText(phrase.slice(0, typedText.length + 1));
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timeout);
+  }, [isDeleting, phraseIndex, reduceMotion, typedText]);
 
   return (
     <section className="relative overflow-hidden pb-20 pt-32 sm:pb-24 sm:pt-40 lg:pb-28 lg:pt-36">
@@ -51,7 +78,7 @@ export function Hero() {
               transition={{ duration: 0.55, delay: 0.04 }}
               className="max-w-4xl text-[clamp(3rem,5.6vw,5.35rem)] font-semibold leading-[0.96] tracking-[-0.06em] text-balance"
             >
-              Engineering scalable systems. <span className="text-aurora">Building intelligent solutions.</span>
+              Engineering scalable systems. <span className="text-aurora">Building <span aria-hidden="true" className="typewriter-caret">{reduceMotion ? "intelligent solutions" : typedText}</span><span className="sr-only">intelligent solutions</span>.</span>
             </motion.h1>
 
             <motion.p

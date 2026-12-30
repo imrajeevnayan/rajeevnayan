@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ragChat, type RagCitation } from "../lib/rag.functions";
 import { simulateStreaming } from "../lib/streaming";
 
-export function AiChat({ open, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void } = {}) {
+export function AiChat({ open, onOpenChange, showLauncher = true }: { open?: boolean; onOpenChange?: (open: boolean) => void; showLauncher?: boolean } = {}) {
   const [internalOpen, setInternalOpen] = useState(false);
   const isOpen = open ?? internalOpen;
   const setIsOpen = (next: boolean) => {
@@ -151,13 +151,15 @@ export function AiChat({ open, onOpenChange }: { open?: boolean; onOpenChange?: 
 
   return (
     <div id="ai-chat-root">
-      <button
-        onClick={() => setIsOpen(true)}
-        className="glass fixed right-4 bottom-24 z-40 flex size-12 items-center justify-center rounded-full text-aurora-1 shadow-lg transition-transform hover:scale-110 lg:bottom-5 lg:right-24"
-        aria-label="Open AI Chat"
-      >
-        <MessageSquare className="size-6" />
-      </button>
+      {showLauncher && (
+        <button
+          onClick={() => setIsOpen(true)}
+          className="glass fixed right-4 bottom-24 z-40 flex size-12 items-center justify-center rounded-full text-aurora-1 shadow-lg transition-transform hover:scale-110 lg:bottom-5 lg:right-72"
+          aria-label="Open AI Chat"
+        >
+          <MessageSquare className="size-6" />
+        </button>
+      )}
 
       <AnimatePresence>
         {isOpen && (

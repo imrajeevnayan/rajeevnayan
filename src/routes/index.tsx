@@ -6,6 +6,7 @@ import { FloatingNav } from "@/components/FloatingNav";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Hero } from "@/components/Hero";
 const AiChat = lazy(() => import("@/components/AiChat").then((m) => ({ default: m.AiChat })));
+const AiChatLauncher = lazy(() => import("@/components/AiChatLauncher").then((m) => ({ default: m.AiChatLauncher })));
 const Terminal = lazy(() => import("@/components/Terminal").then((m) => ({ default: m.Terminal })));
 const About = lazy(() => import("@/components/About").then((m) => ({ default: m.About })));
 const TechStack = lazy(() => import("@/components/TechStack").then((m) => ({ default: m.TechStack })));
@@ -169,7 +170,10 @@ function Index() {
 
       </main>
 
-      {aiChatOpen && <Suspense fallback={null}><AiChat open onOpenChange={setAiChatOpen} /></Suspense>}
+      <Suspense fallback={null}>
+        <AiChatLauncher onOpen={() => setAiChatOpen(true)} />
+        {aiChatOpen && <AiChat open onOpenChange={setAiChatOpen} showLauncher={false} />}
+      </Suspense>
 
       <Footer />
     </div>
