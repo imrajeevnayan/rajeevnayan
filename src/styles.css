@@ -12,6 +12,20 @@
   animation: typewriter-blink 0.8s steps(2, start) infinite;
 }
 
+.typewriter-track {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+
+.typewriter-track > * {
+  grid-area: 1 / 1;
+}
+
+.typewriter-reserve {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 @keyframes typewriter-blink {
   to { visibility: hidden; }
 }

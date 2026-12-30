@@ -78,7 +78,7 @@ export function Hero() {
               transition={{ duration: 0.55, delay: 0.04 }}
               className="max-w-4xl text-[clamp(3rem,5.6vw,5.35rem)] font-semibold leading-[0.96] tracking-[-0.06em] text-balance"
             >
-              Engineering scalable systems. <span className="text-aurora">Building <span aria-hidden="true" className="typewriter-caret">{reduceMotion ? "intelligent solutions" : typedText}</span><span className="sr-only">intelligent solutions</span>.</span>
+              Engineering scalable systems. <span className="text-aurora">Building{" "}<span className="typewriter-track align-baseline"><span aria-hidden="true" className="typewriter-caret">{reduceMotion ? "intelligent solutions" : typedText}</span><span aria-hidden="true" className="typewriter-reserve">intelligent solutions</span></span><span className="sr-only">intelligent solutions</span>.</span>
             </motion.h1>
 
             <motion.p
@@ -113,8 +113,8 @@ export function Hero() {
           </div>
 
           <motion.aside
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             aria-label="Featured AI engineering project: PDF RAG with Spring AI"
             className="relative mx-auto w-full max-w-[570px]"
