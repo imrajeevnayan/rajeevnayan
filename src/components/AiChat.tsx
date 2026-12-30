@@ -167,7 +167,7 @@ export function AiChat({ open, onOpenChange, showLauncher = true }: { open?: boo
             initial={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.95 }}
-            className="glass-card fixed right-4 bottom-24 z-50 flex h-[min(600px,calc(100dvh-7rem))] w-[calc(100vw-2rem)] xs:w-[380px] flex-col overflow-hidden rounded-2xl shadow-2xl lg:bottom-5 lg:right-24"
+            className="glass-card fixed right-4 bottom-24 z-50 flex h-[min(32rem,calc(100dvh-10rem))] min-h-0 w-[min(22.5rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl shadow-2xl lg:bottom-5 lg:right-24"
           >
 
             <div className="flex items-center justify-between border-b border-border bg-surface-2/80 backdrop-blur-md px-4 py-3 sticky top-0 z-10">
@@ -185,7 +185,7 @@ export function AiChat({ open, onOpenChange, showLauncher = true }: { open?: boo
               </button>
             </div>
 
-            <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 space-y-4 scroll-smooth">
+            <div ref={scrollRef} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 space-y-4 scroll-smooth">
               {messages.map((m, i) => (
                 <div key={i} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
                   <div
@@ -258,7 +258,7 @@ export function AiChat({ open, onOpenChange, showLauncher = true }: { open?: boo
               )}
             </div>
 
-            <div className="px-3 py-2 border-t border-border/50 bg-surface-1/50 backdrop-blur-md">
+            <div className="min-w-0 px-3 py-2 border-t border-border/50 bg-surface-1/50 backdrop-blur-md">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex gap-2">
                   {(["general", "tech", "projects"] as const).map((cat) => (
@@ -276,7 +276,7 @@ export function AiChat({ open, onOpenChange, showLauncher = true }: { open?: boo
                 <span className="text-[8px] text-muted-foreground font-mono uppercase">Suggestions</span>
               </div>
               
-              <div className="flex flex-nowrap overflow-x-auto gap-1.5 pb-1 no-scrollbar">
+              <div className="min-w-0 flex flex-nowrap overflow-x-auto gap-1.5 pb-1 no-scrollbar">
                 {displayQueries.map((q, idx) => (
                   <div key={idx} className="group relative flex-shrink-0">
                     <button
